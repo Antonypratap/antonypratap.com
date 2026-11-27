@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import CoverArt from '../../components/CoverArt.astro';
+import { breadcrumbSchema } from '../../data/schema';
+
+const industries = (await getCollection('industries')).sort((a, b) => a.data.order - b.data.order);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Industries', path: '/industries/' },
+];
+---
+
+<Base
+  title="Industries"
+  description="Industries Antony Pratap works with, and how websites, marketing, software and systems integration apply to each."
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <section class="page-head">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <h1>Industries</h1>
+      <p class="lead">How the work applies to specific kinds of business.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="case-grid">
+        {
+          industries.map((i) => (
+            <article class="case-card">
+              <a class="case-card__media" href={`/industries/${i.id}/`} tabindex="-1" aria-hidden="true">
+                <CoverArt kind="marketing" label={i.data.shortTitle} />
+              </a>
+              <div class="case-card__body">
+                <h2>
+                  <a href={`/industries/${i.id}/`}>{i.data.shortTitle}</a>
+                </h2>
+                <p>{i.data.summary}</p>
+                <span class="case-card__more">See how I help →</span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <CtaBand location="industries-band" />
+</Base>

@@ -62,6 +62,8 @@ ctaLabel: Talk about getting more enquiries
 
 Marketing for a service business has one job: bring in enquiries from people who are ready to buy, book or ask for a quote. Every part of the work, from the website to the ads, the Google Business Profile and the reviews, is judged by that.
 
+For trade businesses specifically, see [websites, marketing and software for trades and home services](/industries/trades-home-services/).
+
 ## Joined up with the rest of the business
 
 Because the same person can also build software and connect systems, leads do not have to stop at an inbox. Enquiries can flow straight into a CRM, a quoting tool or a job management system, with automatic follow-ups by WhatsApp or email, so fewer leads go cold between the first click and the booked job.

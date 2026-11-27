@@ -1,0 +1,136 @@
+---
+import { render, getCollection, getEntries } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import FaqList from '../../components/FaqList.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import CoverArt from '../../components/CoverArt.astro';
+import { articlesFor } from '../../data/content';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../../data/schema';
+import { CTA } from '../../data/site';
+
+export async function getStaticPaths() {
+  return (await getCollection('industries')).map((industry) => ({ params: { slug: industry.id }, props: { industry } }));
+}
+
+const { industry } = Astro.props;
+const { data } = industry;
+const { Content } = await render(industry);
+const services = await getEntries(data.services);
+const serviceIds = new Set(data.services.map((s) => s.id));
+const marketIds = new Set(data.markets.map((m) => m.id));
+// Guides for this industry: articles for its countries and services, country matches first.
+const guides = (
+  await articlesFor((a) => a.data.markets.some((m) => marketIds.has(m.id)) || a.data.relatedServices.some((s) => serviceIds.has(s.id)))
+)
+  .sort((a, b) => Number(b.data.markets.some((m) => marketIds.has(m.id))) - Number(a.data.markets.some((m) => marketIds.has(m.id))))
+  .slice(0, 6);
+const path = `/industries/${industry.id}/`;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Industries', path: '/industries/' },
+  { name: data.shortTitle, path },
+];
+---
+
+<Base
+  title={data.metaTitle}
+  fullTitle
+  description={data.description}
+  ogImage={`/og/industries/${industry.id}.png`}
+  jsonLd={[
+    breadcrumbSchema(crumbs),
+    serviceSchema({ name: data.title, description: data.description, path }),
+    ...(data.faqs.length ? [faqSchema(data.faqs)] : []),
+  ]}
+>
+  <section class="page-head">
+    <div class="container page-head__grid">
+      <div>
+        <Breadcrumbs items={crumbs} />
+        <span class="kicker">Industry</span>
+        <h1>{data.title}</h1>
+        <p class="lead">{data.summary}</p>
+        <div class="actions">
+          <a class="button" href={CTA.href} data-cta={`industry-${industry.id}-head`}>{CTA.label}</a>
+        </div>
+      </div>
+      <div class="page-head__art"><CoverArt kind="marketing" label={data.shortTitle} /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader eyebrow="Sound familiar?" title="The problems this solves" />
+      <ul class="checklist checklist--grid">{data.problems.map((p) => <li>{p}</li>)}</ul>
+      <p class="also"><strong>Who this is for:</strong>{' '}{data.examples.join(', ')}.</p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <SectionHeader eyebrow="What I do" title="From the first search to the finished job" />
+      <div class="grid grid--3">
+        {
+          data.needs.map((n) => (
+            <div class="card">
+              <h3>{n.title}</h3>
+              <p>{n.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container story">
+      <div class="prose">
+        <Content />
+      </div>
+      <aside class="panel">
+        <h2>Services involved</h2>
+        <ul class="checklist">
+          {
+            services.map((s) => (
+              <li>
+                <a href={`/services/${s.id}/`}>{s.data.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="button" href={CTA.href} data-cta={`industry-${industry.id}-aside`}>{CTA.label}</a>
+      </aside>
+    </div>
+  </section>
+
+  {
+    guides.length > 0 && (
+      <section class="section section--soft">
+        <div class="container">
+          <SectionHeader eyebrow="Guides" title="Practical guides" action={{ href: '/insights/', label: 'All articles' }} />
+          <div class="grid grid--3">
+            {guides.map((a) => (
+              <ArticleCard article={a} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    data.faqs.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <SectionHeader eyebrow="FAQ" title="Common questions" />
+          <FaqList faqs={data.faqs} />
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand location={`industry-${industry.id}-band`} />
+</Base>

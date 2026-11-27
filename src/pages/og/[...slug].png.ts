@@ -18,6 +18,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
   for (const s of await getCollection('services')) cards.push({ slug: `services/${s.id}`, card: { eyebrow: 'Service', title: s.data.title } });
   for (const p of await getCollection('projects'))
     cards.push({ slug: `projects/${p.id}`, card: { eyebrow: p.data.ownershipLabel, title: p.data.title } });
+  for (const i of await getCollection('industries'))
+    cards.push({ slug: `industries/${i.id}`, card: { eyebrow: 'Industry', title: i.data.title } });
   for (const m of await getCollection('markets')) cards.push({ slug: m.id, card: { eyebrow: m.data.country, title: m.data.title } });
   return cards.map(({ slug, card }) => ({ params: { slug }, props: card }));
 };

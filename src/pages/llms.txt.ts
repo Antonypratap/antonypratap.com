@@ -13,6 +13,7 @@ export const GET: APIRoute = async () => {
   const allProjects = await projects();
   const allArticles = (await articles()).filter((a) => !a.data.draft);
   const markets = (await getCollection('markets')).sort((a, b) => a.data.order - b.data.order);
+  const industries = (await getCollection('industries')).sort((a, b) => a.data.order - b.data.order);
 
   const lines = [
     `# ${SITE.name}`,
@@ -34,6 +35,10 @@ export const GET: APIRoute = async () => {
     '## Countries',
     '',
     ...markets.map((m) => `- [${m.data.title}](${url(`/${m.id}/`)}): ${m.data.summary}`),
+    '',
+    '## Industries',
+    '',
+    ...industries.map((i) => `- [${i.data.title}](${url(`/industries/${i.id}/`)}): ${i.data.summary}`),
     '',
     '## Projects and products',
     '',

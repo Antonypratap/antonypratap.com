@@ -16,11 +16,14 @@ needs:
     text: Repetitive copying, checking and chasing between systems automated, with people kept in charge of the decisions.
   - title: Software that fits
     text: Portals, internal tools and apps for the work that off-the-shelf software does not handle well.
+  - title: More enquiries for trade businesses
+    text: Websites, Google Ads, Google Maps and review systems for builders, plumbers, electricians and other trades, joined up with the job management and accounting tools behind them.
 services:
   - custom-software-development
   - business-systems-integration
   - business-process-automation
   - technology-consulting
+  - digital-marketing-lead-generation
 faqs:
   - q: Are you based in New Zealand?
     a: No. I am based in Bangalore, India, and work with New Zealand businesses remotely, with site visits possible when a project needs them. Calls are arranged within your business hours, and progress is shared through written updates and working previews, so the time difference does not slow decisions down.
@@ -33,6 +36,10 @@ faqs:
 ## How I work with New Zealand businesses
 
 I work with business owners and managers in New Zealand from Bangalore, India, remotely day to day. A project starts with a conversation about what the business needs, then a short written plan of what will be done and in what order. Work is delivered in stages, with previews you can review before anything goes live.
+
+## Trades and home services
+
+For builders, plumbers, electricians and other trade businesses, see [websites, marketing and software for trades and home services](/industries/trades-home-services/).
 
 ## More than a website
 

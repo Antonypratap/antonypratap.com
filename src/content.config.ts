@@ -81,6 +81,7 @@ const insights = defineCollection({
       'Custom software',
       'Ecommerce integration',
       'Websites',
+      'Marketing',
       'Operations',
     ]),
     /** Countries the article is written for, by market file name. Shown as a label and linked. */
@@ -127,4 +128,23 @@ const markets = defineCollection({
   }),
 });
 
-export const collections = { services, projects, insights, markets };
+/** Industry pages (/industries/<name>/): only for industries the site can genuinely speak to. */
+const industries = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/industries' }),
+  schema: z.object({
+    title: z.string(),
+    shortTitle: z.string(),
+    metaTitle: z.string().max(65),
+    description: z.string().min(70).max(165),
+    summary: z.string(),
+    order: z.number(),
+    examples: z.array(z.string()).min(3),
+    problems: z.array(z.string()).min(3),
+    needs: z.array(z.object({ title: z.string(), text: z.string() })).min(3),
+    services: z.array(reference('services')).min(1),
+    markets: z.array(reference('markets')).default([]),
+    faqs: z.array(faq).default([]),
+  }),
+});
+
+export const collections = { services, projects, insights, markets, industries };

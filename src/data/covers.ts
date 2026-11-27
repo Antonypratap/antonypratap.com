@@ -31,6 +31,7 @@ const BY_TOPIC: Record<string, CoverKind> = {
   'Custom software': 'software',
   'Ecommerce integration': 'ecommerce',
   Websites: 'websites',
+  Marketing: 'marketing',
   Operations: 'operations',
 };
 
