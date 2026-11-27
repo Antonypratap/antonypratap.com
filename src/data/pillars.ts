@@ -25,6 +25,13 @@ export const PILLARS = [
     extra: [{ label: 'Apps, websites and more', href: '/services/#capabilities' }],
   },
   {
+    icon: 'grow',
+    title: 'Grow',
+    text: 'Websites, Google and Meta ads, Google Maps and reviews that bring in enquiries from the right customers.',
+    services: ['digital-marketing-lead-generation'],
+    extra: [],
+  },
+  {
     icon: 'advise',
     title: 'Advise',
     text: 'Clear requirements, the right technology choices and a delivery plan, before serious money is spent.',

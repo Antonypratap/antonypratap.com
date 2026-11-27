@@ -11,7 +11,6 @@ import Icon from '../components/Icon.astro';
 import LogoStrip from '../components/LogoStrip.astro';
 import { SITE, CTA } from '../data/site';
 import { PILLARS, REQUESTS } from '../data/pillars';
-import { CAPABILITIES } from '../data/capabilities';
 import { projects, articles } from '../data/content';
 
 // Page story: what I do → proof → how I work → where → who → start a conversation.
@@ -77,7 +76,7 @@ const process = [
       <SectionHeader
         center
         eyebrow="What I do"
-        title="Four ways I help businesses run better"
+        title="Five ways I help businesses run better and grow"
         intro="Most projects combine more than one. Each starts from the business problem, not from a technology."
       />
       <div class="pillars">
@@ -101,8 +100,9 @@ const process = [
         }
       </div>
       <p class="also">
-        <strong>Also:</strong>
-        {CAPABILITIES.slice(0, 6).map((c) => c.title.toLowerCase()).join(', ')} and more.
+        <strong>Also:</strong>{' '}
+        web and mobile apps, websites and online stores, dashboards and reporting, APIs, cloud hosting and DevOps, UX
+        design and more.{' '}
         <a href="/services/#capabilities">Everything I do →</a>
       </p>
     </div>
