@@ -9,7 +9,9 @@ export type CoverKind =
   | 'operations'
   | 'migration'
   | 'consulting'
-  | 'marketing';
+  | 'marketing'
+  | 'einvoicing'
+  | 'reviews';
 
 export const COVER_KINDS: CoverKind[] = [
   'integration',
@@ -22,6 +24,8 @@ export const COVER_KINDS: CoverKind[] = [
   'migration',
   'consulting',
   'marketing',
+  'einvoicing',
+  'reviews',
 ];
 
 const BY_TOPIC: Record<string, CoverKind> = {

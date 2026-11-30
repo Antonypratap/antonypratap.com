@@ -1703,7 +1703,7 @@ a:hover {
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--navy);
+  background: #f7f8fa;
   border-bottom: 1px solid var(--line);
 }
 

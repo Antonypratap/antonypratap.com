@@ -1,301 +1,331 @@
 ---
 import type { CoverKind } from '../data/covers';
-// Branded cover illustration (16:9), drawn with simple shapes so it stays sharp and weighs nothing.
+// Line-art cover illustration (16:9): fine navy strokes on a light ground, with one teal accent per
+// drawing. Drawn with simple paths so it stays sharp at any size and weighs almost nothing.
 // Decorative: the heading next to it carries the meaning.
 interface Props {
   kind: CoverKind;
   label?: string;
 }
 const { kind, label } = Astro.props;
-const id = `g-${kind}-${Math.random().toString(36).slice(2, 8)}`;
+const id = `c-${kind}-${Math.random().toString(36).slice(2, 8)}`;
+const ink = '#0b1b33';
+const accent = '#0d7a74';
+const wash = '#e5f3f1';
 ---
 
 <svg class="cover-art" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b1b33"></stop>
-      <stop offset="1" stop-color="#123a4a"></stop>
-    </linearGradient>
-    <pattern id={`${id}-grid`} width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity="0.05"></path>
+    <pattern id={`${id}-dots`} width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#0b1b33" fill-opacity="0.07"></circle>
     </pattern>
   </defs>
-  <rect width="400" height="225" fill={`url(#${id}-bg)`}></rect>
-  <rect width="400" height="225" fill={`url(#${id}-grid)`}></rect>
-  <circle cx="360" cy="20" r="90" fill="#0d7a74" fill-opacity="0.25"></circle>
+  <rect width="400" height="225" fill="#f7f8fa"></rect>
+  <rect width="400" height="225" fill={`url(#${id}-dots)`}></rect>
 
-  {
-    kind === 'integration' && (
-      <g>
-        <g fill="#f5f7fa">
-          <rect x="40" y="40" width="80" height="34" rx="6" />
-          <rect x="40" y="96" width="80" height="34" rx="6" />
-          <rect x="40" y="152" width="80" height="34" rx="6" />
-          <rect x="280" y="68" width="80" height="34" rx="6" />
-          <rect x="280" y="124" width="80" height="34" rx="6" />
-        </g>
-        <g fill="#cfd4dc">
-          <rect x="52" y="52" width="40" height="5" rx="2" />
-          <rect x="52" y="108" width="48" height="5" rx="2" />
-          <rect x="52" y="164" width="36" height="5" rx="2" />
-          <rect x="292" y="80" width="44" height="5" rx="2" />
-          <rect x="292" y="136" width="38" height="5" rx="2" />
-        </g>
-        <g stroke="#5eead4" stroke-width="2.5" fill="none">
-          <path d="M120 57 C160 57 170 112 200 112" />
-          <path d="M120 113 H200" />
-          <path d="M120 169 C160 169 170 112 200 112" />
-          <path d="M200 112 C230 112 240 85 280 85" />
-          <path d="M200 112 C230 112 240 141 280 141" />
-        </g>
-        <circle cx="200" cy="112" r="22" fill="#0d7a74" stroke="#5eead4" stroke-width="3" />
-        <path d="M190 112h20M200 102v20" stroke="#fff" stroke-width="3" stroke-linecap="round" />
-      </g>
-    )
-  }
-
-  {
-    kind === 'automation' && (
-      <g>
-        <g fill="#f5f7fa">
-          <rect x="30" y="92" width="76" height="42" rx="21" />
-          <rect x="162" y="92" width="76" height="42" rx="21" />
-          <rect x="294" y="92" width="76" height="42" rx="21" />
-        </g>
-        <g fill="#0d7a74">
-          <circle cx="52" cy="113" r="8" />
-          <circle cx="184" cy="113" r="8" />
-          <circle cx="316" cy="113" r="8" />
-        </g>
-        <g stroke="#5eead4" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M110 113h46M148 105l8 8-8 8" />
-          <path d="M242 113h46M280 105l8 8-8 8" />
-          <path d="M332 88 C332 40 68 40 68 88" stroke-dasharray="6 6" />
-          <path d="M60 80l8 8 8-8" />
-        </g>
-        <g stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round">
-          <path d="M184 150v28M176 170l8 8 8-8" />
-        </g>
-        <rect x="150" y="182" width="68" height="22" rx="6" fill="#fff7ed" />
-      </g>
-    )
-  }
-
-  {
-    kind === 'ai' && (
-      <g>
-        <rect x="60" y="34" width="120" height="160" rx="8" fill="#f5f7fa" />
-        <g fill="#cfd4dc">
-          <rect x="76" y="54" width="60" height="7" rx="3" />
-          <rect x="76" y="76" width="88" height="5" rx="2" />
-          <rect x="76" y="90" width="80" height="5" rx="2" />
-          <rect x="76" y="104" width="88" height="5" rx="2" />
-        </g>
-        <rect x="74" y="122" width="92" height="22" rx="4" fill="#5eead4" fill-opacity="0.45" />
-        <g fill="#cfd4dc">
-          <rect x="76" y="156" width="70" height="5" rx="2" />
-          <rect x="76" y="170" width="84" height="5" rx="2" />
-        </g>
-        <g stroke="#5eead4" stroke-width="2.5" fill="none" stroke-dasharray="5 5">
-          <path d="M168 133 C220 133 220 112 252 112" />
-        </g>
-        <rect x="252" y="80" width="100" height="64" rx="10" fill="#0d7a74" />
-        <path d="M282 112l12 12 24-24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M330 40l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#f59e0b" />
-        <path d="M296 168l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#5eead4" />
-      </g>
-    )
-  }
-
-  {
-    kind === 'software' && (
-      <g>
-        <rect x="50" y="30" width="300" height="170" rx="10" fill="#f5f7fa" />
-        <rect x="50" y="30" width="300" height="24" rx="10" fill="#e4e7ec" />
-        <g fill="#cfd4dc">
-          <circle cx="66" cy="42" r="4" />
-          <circle cx="80" cy="42" r="4" />
-          <circle cx="94" cy="42" r="4" />
-        </g>
-        <rect x="50" y="54" width="70" height="146" fill="#0b1b33" />
-        <g fill="#5eead4" fill-opacity="0.8">
-          <rect x="62" y="70" width="44" height="6" rx="3" />
-        </g>
-        <g fill="#ffffff" fill-opacity="0.35">
-          <rect x="62" y="88" width="36" height="6" rx="3" />
-          <rect x="62" y="106" width="40" height="6" rx="3" />
-          <rect x="62" y="124" width="32" height="6" rx="3" />
-        </g>
-        <rect x="136" y="70" width="96" height="56" rx="6" fill="#e5f3f1" />
-        <rect x="242" y="70" width="94" height="56" rx="6" fill="#ffffff" stroke="#e4e7ec" />
-        <path d="M150 112 l18 -16 16 10 20 -22 16 12" stroke="#0d7a74" stroke-width="3" fill="none" />
-        <g fill="#cfd4dc">
-          <rect x="254" y="84" width="50" height="6" rx="3" />
-          <rect x="254" y="100" width="64" height="12" rx="3" fill="#0b1b33" />
-        </g>
-        <rect x="136" y="138" width="200" height="48" rx="6" fill="#ffffff" stroke="#e4e7ec" />
-        <g fill="#cfd4dc">
-          <rect x="148" y="150" width="120" height="5" rx="2" />
-          <rect x="148" y="164" width="150" height="5" rx="2" />
-        </g>
-      </g>
-    )
-  }
-
-  {
-    kind === 'ecommerce' && (
-      <g>
-        <rect x="46" y="40" width="150" height="150" rx="10" fill="#f5f7fa" />
-        <rect x="62" y="56" width="118" height="70" rx="6" fill="#e5f3f1" />
-        <path d="M100 76h44l-6 26h-32z" fill="#0d7a74" />
-        <path d="M108 76c0-10 8-16 14-16s14 6 14 16" stroke="#0d7a74" stroke-width="4" fill="none" />
-        <rect x="62" y="138" width="70" height="7" rx="3" fill="#cfd4dc" />
-        <rect x="62" y="154" width="50" height="10" rx="3" fill="#0b1b33" />
-        <rect x="138" y="152" width="42" height="18" rx="9" fill="#0d7a74" />
-        <g stroke="#5eead4" stroke-width="2.5" fill="none" stroke-dasharray="5 5">
-          <path d="M196 90 C240 90 240 70 270 70" />
-          <path d="M196 150 C240 150 240 160 270 160" />
-        </g>
-        <rect x="270" y="40" width="88" height="60" rx="8" fill="#fff7ed" />
-        <path d="M290 62l24-10 24 10v26l-24 10-24-10z" fill="#f59e0b" fill-opacity="0.85" />
-        <rect x="270" y="130" width="88" height="56" rx="8" fill="#f5f7fa" />
-        <rect x="282" y="144" width="64" height="10" rx="3" fill="#0b1b33" />
-        <rect x="282" y="162" width="40" height="8" rx="3" fill="#cfd4dc" />
-      </g>
-    )
-  }
-
-  {
-    kind === 'websites' && (
-      <g>
-        <rect x="40" y="26" width="320" height="178" rx="10" fill="#f5f7fa" />
-        <rect x="40" y="26" width="320" height="22" rx="10" fill="#e4e7ec" />
-        <rect x="120" y="32" width="160" height="10" rx="5" fill="#ffffff" />
-        <rect x="56" y="62" width="288" height="66" rx="6" fill="#0b1b33" />
-        <rect x="72" y="78" width="120" height="10" rx="4" fill="#ffffff" />
-        <rect x="72" y="96" width="90" height="7" rx="3" fill="#5eead4" />
-        <rect x="270" y="80" width="56" height="30" rx="15" fill="#0d7a74" />
-        <g fill="#ffffff" stroke="#e4e7ec">
-          <rect x="56" y="140" width="88" height="50" rx="6" />
-          <rect x="156" y="140" width="88" height="50" rx="6" />
-          <rect x="256" y="140" width="88" height="50" rx="6" />
-        </g>
-        <g fill="#cfd4dc">
-          <rect x="68" y="152" width="50" height="6" rx="3" />
-          <rect x="168" y="152" width="44" height="6" rx="3" />
-          <rect x="268" y="152" width="56" height="6" rx="3" />
-        </g>
-      </g>
-    )
-  }
-
-  {
-    kind === 'operations' && (
-      <g>
-        <rect x="60" y="30" width="170" height="170" rx="10" fill="#f5f7fa" />
-        {[0, 1, 2, 3].map((i) => (
-          <g>
-            <rect x="78" y={54 + i * 36} width="20" height="20" rx="5" fill={i < 3 ? '#0d7a74' : '#ffffff'} stroke="#0d7a74" stroke-width="2" />
-            {i < 3 && <path d={`M83 ${64 + i * 36}l4 4 8-8`} stroke="#fff" stroke-width="2.5" fill="none" />}
-            <rect x="108" y={60 + i * 36} width={[96, 80, 104, 70][i]} height="7" rx="3" fill="#cfd4dc" />
-          </g>
-        ))}
-        <circle cx="300" cy="96" r="48" fill="#0d7a74" fill-opacity="0.25" stroke="#5eead4" stroke-width="3" />
-        <path d="M300 64v32l20 14" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" />
-        <rect x="256" y="164" width="88" height="26" rx="13" fill="#f59e0b" />
-      </g>
-    )
-  }
-
-  {
-    kind === 'migration' && (
-      <g>
-        <rect x="34" y="52" width="130" height="120" rx="10" fill="#f5f7fa" fill-opacity="0.55" />
-        <g fill="#cfd4dc" fill-opacity="0.8">
-          <rect x="48" y="70" width="100" height="40" rx="4" />
-          <rect x="48" y="120" width="46" height="36" rx="4" />
-          <rect x="102" y="120" width="46" height="36" rx="4" />
-        </g>
-        <g stroke="#5eead4" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M176 112h50M214 98l14 14-14 14" />
-        </g>
-        <rect x="238" y="40" width="132" height="144" rx="10" fill="#f5f7fa" />
-        <rect x="252" y="56" width="104" height="44" rx="4" fill="#0b1b33" />
-        <rect x="262" y="70" width="56" height="7" rx="3" fill="#5eead4" />
-        <g fill="#e5f3f1" stroke="#bfe0dc">
-          <rect x="252" y="110" width="48" height="58" rx="4" />
-          <rect x="308" y="110" width="48" height="58" rx="4" />
-        </g>
-        <circle cx="356" cy="40" r="16" fill="#0d7a74" stroke="#5eead4" stroke-width="2" />
-        <path d="M349 40l5 5 9-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" />
-      </g>
-    )
-  }
-
-  {
-    kind === 'consulting' && (
-      <g>
-        <path d="M40 180 C110 180 110 120 170 120 S250 70 300 70 S350 50 370 40" stroke="#5eead4" stroke-width="3" stroke-dasharray="7 7" fill="none" />
+  <g fill="none" stroke={ink} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    {
+      kind === 'integration' && (
         <g>
-          <circle cx="60" cy="180" r="14" fill="#f5f7fa" />
-          <circle cx="170" cy="120" r="14" fill="#f5f7fa" />
-          <circle cx="300" cy="70" r="14" fill="#0d7a74" stroke="#5eead4" stroke-width="3" />
+          {[46, 98, 150].map((y) => (
+            <g>
+              <rect x="42" y={y - 18} width="86" height="36" rx="6" fill="#ffffff" />
+              <circle cx="56" cy={y} r="5" />
+              <path d={`M68 ${y - 4}h44M68 ${y + 5}h28`} />
+            </g>
+          ))}
+          <path d="M128 46 C170 46 168 98 200 98" />
+          <path d="M128 98 H200" />
+          <path d="M128 150 C170 150 168 98 200 98" />
+          <path d="M200 98 C232 98 232 70 272 70" stroke={accent} stroke-width="2" />
+          <path d="M200 98 C232 98 232 126 272 126" stroke={accent} stroke-width="2" />
+          <path d="M200 74 l21 12 v24 l-21 12 -21 -12 v-24 z" fill={wash} stroke={accent} stroke-width="2" />
+          <path d="M192 98h16M200 90v16" stroke={accent} stroke-width="2" />
+          {[70, 126].map((y) => (
+            <g>
+              <rect x="272" y={y - 18} width="86" height="36" rx="6" fill="#ffffff" />
+              <path d={`M284 ${y - 4}h44M284 ${y + 5}h58`} />
+            </g>
+          ))}
+          <circle cx="164" cy="98" r="2.5" fill={ink} />
+          <circle cx="240" cy="77" r="2.5" fill={accent} stroke={accent} />
+          <circle cx="240" cy="119" r="2.5" fill={accent} stroke={accent} />
         </g>
-        <g fill="#0b1b33" font-family="Inter Variable, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
-          <text x="60" y="185">1</text>
-          <text x="170" y="125">2</text>
-          <text x="300" y="75" fill="#ffffff">3</text>
+      )
+    }
+
+    {
+      kind === 'automation' && (
+        <g>
+          <rect x="36" y="82" width="70" height="36" rx="18" fill="#ffffff" />
+          <path d="M52 100h38" />
+          <path d="M106 100h28" />
+          <path d="M128 95l6 5-6 5" />
+          <path d="M168 70 l34 30 -34 30 -34 -30 z" fill="#ffffff" />
+          <path d="M160 100h16" />
+          <path d="M202 100 C232 100 232 62 262 62" stroke={accent} stroke-width="2" />
+          <path d="M202 100 C232 100 232 138 262 138" stroke-dasharray="4 5" />
+          <rect x="262" y="44" width="80" height="36" rx="18" fill={wash} stroke={accent} stroke-width="2" />
+          <path d="M290 62l7 7 13-13" stroke={accent} stroke-width="2" />
+          <rect x="262" y="120" width="80" height="36" rx="8" fill="#ffffff" />
+          <circle cx="280" cy="138" r="6" />
+          <path d="M292 134h36M292 142h22" />
+          <circle cx="72" cy="170" r="14" />
+          <circle cx="72" cy="170" r="5" />
+          <path d="M72 150v-4M72 194v-4M52 170h-4M96 170h-4M58 156l-3-3M89 187l-3-3M58 184l-3 3M89 153l-3 3" />
+          <path d="M106 170 C180 170 200 190 330 186" stroke-dasharray="2 6" />
         </g>
-        <rect x="80" y="30" width="120" height="60" rx="8" fill="#f5f7fa" />
-        <g fill="#cfd4dc">
-          <rect x="94" y="44" width="70" height="7" rx="3" />
-          <rect x="94" y="58" width="90" height="5" rx="2" />
-          <rect x="94" y="70" width="60" height="5" rx="2" />
+      )
+    }
+
+    {
+      kind === 'ai' && (
+        <g>
+          <path d="M60 30h92l24 24v140H60z" fill="#ffffff" />
+          <path d="M152 30v24h24" />
+          <path d="M76 66h56M76 82h84M76 98h72M76 130h84M76 146h60M76 162h76" />
+          <rect x="70" y="108" width="96" height="16" rx="3" fill={wash} stroke={accent} stroke-width="2" />
+          <path d="M60 116 H190" stroke={accent} stroke-width="1.2" stroke-dasharray="3 4" />
+          <path d="M176 116 C214 116 214 82 248 82" stroke={accent} stroke-width="2" />
+          <rect x="248" y="56" width="110" height="112" rx="8" fill="#ffffff" />
+          {[78, 104, 130].map((y, i) => (
+            <g>
+              <path d={`M262 ${y}l5 5 9-9`} stroke={i === 2 ? ink : accent} stroke-width={i === 2 ? 1.6 : 2} />
+              <path d={`M284 ${y}h58`} />
+            </g>
+          ))}
+          <path d="M262 152h80" stroke-dasharray="3 4" />
+          <path d="M330 30v14M323 37h14M318 26l3 3M342 26l-3 3" stroke={accent} stroke-width="1.6" />
         </g>
-        <path d="M352 38l8-22 8 22z" fill="#f59e0b" />
-        <rect x="358" y="16" width="3" height="40" fill="#f5f7fa" />
-      </g>
-    )
-  }
+      )
+    }
+
+    {
+      kind === 'software' && (
+        <g>
+          <rect x="46" y="34" width="232" height="146" rx="8" fill="#ffffff" />
+          <path d="M30 186h264l-10 10H40z" fill="#ffffff" />
+          <path d="M46 52h232" />
+          <circle cx="58" cy="43" r="2.5" />
+          <circle cx="68" cy="43" r="2.5" />
+          <path d="M98 52v128" />
+          <path d="M58 68h28M58 84h22M58 100h26M58 116h18" />
+          <rect x="110" y="64" width="72" height="44" rx="4" />
+          <path d="M118 98l14-12 12 8 16-16 14 10" stroke={accent} stroke-width="2" />
+          <rect x="192" y="64" width="74" height="44" rx="4" fill={wash} stroke={accent} stroke-width="2" />
+          <path d="M202 78h40M202 92h26" stroke={accent} />
+          <rect x="110" y="118" width="156" height="48" rx="4" />
+          <path d="M120 132h96M120 146h120M120 158h60" />
+          <rect x="300" y="64" width="64" height="118" rx="10" fill="#ffffff" />
+          <path d="M324 72h16" />
+          <rect x="310" y="84" width="44" height="30" rx="3" fill={wash} stroke={accent} stroke-width="2" />
+          <path d="M310 124h44M310 136h32M310 148h40" />
+          <circle cx="332" cy="170" r="4" />
+        </g>
+      )
+    }
+
+    {
+      kind === 'ecommerce' && (
+        <g>
+          <path d="M60 70h84l-8 104H68z" fill="#ffffff" />
+          <path d="M82 70v-10a20 20 0 0 1 40 0v10" />
+          <path d="M84 100h36" stroke={accent} stroke-width="2" />
+          <path d="M144 120 C190 120 190 72 226 72" stroke-dasharray="4 5" />
+          <path d="M144 140 C190 140 190 150 226 150" stroke={accent} stroke-width="2" />
+          <path d="M226 52l40-18 40 18v40l-40 18-40-18z" fill="#ffffff" />
+          <path d="M226 52l40 18 40-18M266 70v40" />
+          <path d="M246 43l40 18" stroke={accent} stroke-width="1.6" />
+          <rect x="226" y="128" width="104" height="58" rx="8" fill={wash} stroke={accent} stroke-width="2" />
+          <path d="M226 144h104" stroke={accent} />
+          <path d="M240 168h28M300 168h16" stroke={accent} />
+          <circle cx="344" cy="60" r="16" fill="#ffffff" />
+          <path d="M336 60l6 6 10-11" stroke={accent} stroke-width="2" />
+        </g>
+      )
+    }
+
+    {
+      kind === 'websites' && (
+        <g>
+          <rect x="44" y="28" width="312" height="170" rx="8" fill="#ffffff" />
+          <path d="M44 48h312" />
+          <circle cx="56" cy="38" r="2.5" />
+          <circle cx="66" cy="38" r="2.5" />
+          <rect x="120" y="33" width="160" height="10" rx="5" />
+          <path d="M62 64h40M250 64h20M280 64h20M310 64h28" />
+          <path d="M62 92h150M62 108h116" stroke-width="2.2" />
+          <path d="M62 126h96" />
+          <rect x="62" y="140" width="64" height="20" rx="10" fill={wash} stroke={accent} stroke-width="2" />
+          <rect x="232" y="82" width="106" height="84" rx="6" />
+          <path d="M240 152l24-26 18 16 14-12 34 22" />
+          <circle cx="306" cy="104" r="7" />
+          <path d="M62 178h70M146 178h70M230 178h70" stroke-dasharray="3 4" />
+          <path d="M142 150l10 26 4-10 10-4z" fill="#ffffff" stroke={accent} stroke-width="1.8" />
+        </g>
+      )
+    }
+
+    {
+      kind === 'operations' && (
+        <g>
+          <rect x="62" y="36" width="140" height="160" rx="8" fill="#ffffff" />
+          <rect x="104" y="28" width="56" height="18" rx="5" fill="#ffffff" />
+          {[0, 1, 2, 3].map((i) => (
+            <g>
+              <rect x="78" y={62 + i * 32} width="16" height="16" rx="4" fill={i < 3 ? wash : '#ffffff'} stroke={i < 3 ? accent : ink} stroke-width={i < 3 ? 2 : 1.6} />
+              {i < 3 && <path d={`M82 ${70 + i * 32}l3 3 6-6`} stroke={accent} stroke-width="2" />}
+              <path d={`M104 ${70 + i * 32}h${[80, 64, 72, 56][i]}`} />
+            </g>
+          ))}
+          <circle cx="290" cy="96" r="50" fill="#ffffff" />
+          <circle cx="290" cy="96" r="50" stroke={accent} stroke-width="2" stroke-dasharray="230 400" />
+          <path d="M290 62v34l22 14" stroke-width="2" />
+          <path d="M290 50v6M290 136v6M244 96h6M330 96h6" />
+          <rect x="246" y="164" width="88" height="26" rx="13" fill="#ffffff" />
+          <path d="M260 177h40" />
+          <circle cx="318" cy="177" r="4" fill={accent} stroke={accent} />
+        </g>
+      )
+    }
+
+    {
+      kind === 'migration' && (
+        <g>
+          <rect x="36" y="56" width="118" height="112" rx="8" fill="#ffffff" stroke-dasharray="4 4" />
+          <path d="M36 74h118" stroke-dasharray="4 4" />
+          <rect x="50" y="86" width="90" height="30" rx="3" stroke-dasharray="4 4" />
+          <path d="M50 130h40M50 144h60" stroke-dasharray="4 4" />
+          <path d="M164 112 C196 112 204 112 232 112" stroke={accent} stroke-width="2" />
+          <path d="M224 104l8 8-8 8" stroke={accent} stroke-width="2" />
+          <circle cx="182" cy="112" r="2.5" fill={accent} stroke={accent} />
+          <circle cx="202" cy="112" r="2.5" fill={accent} stroke={accent} />
+          <rect x="244" y="44" width="122" height="136" rx="8" fill="#ffffff" />
+          <path d="M244 62h122" />
+          <rect x="258" y="74" width="94" height="34" rx="3" fill={wash} stroke={accent} stroke-width="2" />
+          <path d="M258 122h40M308 122h44M258 136h60M258 150h34M308 150h44" />
+          <circle cx="362" cy="44" r="14" fill="#ffffff" stroke={accent} stroke-width="2" />
+          <path d="M355 44l5 5 9-10" stroke={accent} stroke-width="2" />
+        </g>
+      )
+    }
+
+    {
+      kind === 'consulting' && (
+        <g>
+          <path d="M48 182 C110 182 110 128 170 128 S250 76 300 76 S340 56 360 48" stroke-dasharray="5 6" />
+          <path d="M48 182 C110 182 110 128 170 128" stroke={accent} stroke-width="2" />
+          {[
+            [48, 182],
+            [170, 128],
+            [300, 76],
+          ].map(([cx, cy], i) => (
+            <g>
+              <circle cx={cx} cy={cy} r="11" fill={i < 2 ? wash : '#ffffff'} stroke={i < 2 ? accent : ink} stroke-width={i < 2 ? 2 : 1.6} />
+              {i < 2 && <path d={`M${cx - 5} ${cy}l3 4 7-7`} stroke={accent} stroke-width="2" />}
+            </g>
+          ))}
+          <path d="M360 48v-28l20 8-20 8" fill="#ffffff" />
+          <rect x="72" y="30" width="124" height="66" rx="8" fill="#ffffff" />
+          <path d="M86 46h60M86 60h90M86 72h70M86 84h50" />
+          <rect x="226" y="132" width="120" height="58" rx="8" fill="#ffffff" />
+          <path d="M240 148h44M240 162h90M240 174h66" />
+        </g>
+      )
+    }
+
+    {
+      kind === 'marketing' && (
+        <g>
+          <rect x="40" y="38" width="196" height="148" rx="8" fill="#ffffff" />
+          <rect x="54" y="50" width="168" height="20" rx="10" />
+          <circle cx="68" cy="60" r="4.5" />
+          <path d="M71 63l4 4" />
+          <path d="M80 60h70" />
+          <path d="M54 88h34" stroke={accent} stroke-width="2.2" />
+          <path d="M96 88h80" stroke-width="2.2" />
+          <path d="M54 102h150" />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <path
+              d={`M${62 + i * 18} 114l3 6 6.5 1-4.7 4.6 1.1 6.4-5.9-3.1-5.9 3.1 1.1-6.4-4.7-4.6 6.5-1z`}
+              fill={i < 4 ? wash : '#ffffff'}
+              stroke={accent}
+              stroke-width="1.4"
+            />
+          ))}
+          <path d="M54 150h120M54 164h70" />
+          <rect x="176" y="156" width="46" height="18" rx="9" fill={wash} stroke={accent} stroke-width="2" />
+          <path d="M290 34c-17 0-29 12-29 28 0 22 29 48 29 48s29-26 29-48c0-16-12-28-29-28z" fill="#ffffff" stroke={accent} stroke-width="2" />
+          <circle cx="290" cy="62" r="10" stroke={accent} stroke-width="2" />
+          <path d="M256 188h108" />
+          <path d="M268 188v-22M292 188v-36M316 188v-50M340 188v-66" stroke-width="7" stroke="#cfd4dc" />
+          <path d="M262 160 L290 144 L314 124 L346 100" stroke={accent} stroke-width="2" />
+          <path d="M336 98l10 2-3 10" stroke={accent} stroke-width="2" />
+        </g>
+      )
+    }
+    {
+      kind === 'einvoicing' && (
+        <g>
+          <path d="M44 40h80l20 20v110H44z" fill="#ffffff" />
+          <path d="M124 40v20h20" />
+          <path d="M58 76h44M58 90h68M58 104h56M58 140h40M58 154h68" />
+          <path d="M70 118l-8 6 8 6M88 118l8 6-8 6M82 116l-6 16" stroke={accent} stroke-width="1.8" />
+          <path d="M144 105 H178" stroke={accent} stroke-width="2" />
+          <path d="M171 98l7 7-7 7" stroke={accent} stroke-width="2" />
+          <circle cx="216" cy="105" r="34" fill="#ffffff" />
+          {[0, 60, 120, 180, 240, 300].map((deg) => {
+            const r = (deg * Math.PI) / 180;
+            return <circle cx={216 + 22 * Math.cos(r)} cy={105 + 22 * Math.sin(r)} r="5" fill={wash} stroke={accent} stroke-width="1.6" />;
+          })}
+          <circle cx="216" cy="105" r="7" />
+          <path d="M250 105 H282" stroke={accent} stroke-width="2" />
+          <path d="M275 98l7 7-7 7" stroke={accent} stroke-width="2" />
+          <path d="M292 78l38-20 38 20z" fill="#ffffff" />
+          <path d="M298 82h64M300 132h60M294 140h72" />
+          <path d="M306 88v38M322 88v38M338 88v38M354 88v38" />
+          <circle cx="360" cy="168" r="13" fill="#ffffff" stroke={accent} stroke-width="2" />
+          <path d="M354 168l4 4 8-9" stroke={accent} stroke-width="2" />
+          <path d="M44 190h110" stroke-dasharray="3 4" />
+        </g>
+      )
+    }
+
+    {
+      kind === 'reviews' && (
+        <g>
+          <rect x="70" y="24" width="96" height="180" rx="14" fill="#ffffff" />
+          <path d="M106 34h24" />
+          <rect x="82" y="52" width="72" height="44" rx="8" fill={wash} stroke={accent} stroke-width="1.8" />
+          <path d="M92 66h40M92 78h52" stroke={accent} />
+          <path d="M92 96l-6 10 14-10" fill={wash} stroke={accent} stroke-width="1.8" />
+          <rect x="82" y="116" width="72" height="22" rx="11" />
+          <path d="M94 127h30" />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <path
+              d={`M${90 + i * 13} 152l2.2 4.4 4.8.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8-3.5-3.4 4.8-.7z`}
+              fill={wash}
+              stroke={accent}
+              stroke-width="1.2"
+            />
+          ))}
+          <path d="M166 112 C206 112 214 92 240 92" stroke-dasharray="4 5" />
+          <path d="M290 44l14 28 31 4.5-22.5 22 5.3 31-27.8-14.6-27.8 14.6 5.3-31-22.5-22 31-4.5z" fill="#ffffff" stroke={accent} stroke-width="2" />
+          <path d="M240 168h110M252 184h86" />
+          <path d="M276 150l8 8 16-17" stroke={accent} stroke-width="2" />
+        </g>
+      )
+    }
+  </g>
 
   {
-    kind === 'marketing' && (
+    label && (
       <g>
-        <rect x="36" y="34" width="190" height="156" rx="10" fill="#f5f7fa" />
-        <rect x="50" y="48" width="162" height="18" rx="9" fill="#ffffff" stroke="#e4e7ec" />
-        <circle cx="62" cy="57" r="4" fill="none" stroke="#5b6475" stroke-width="2" />
-        <rect x="50" y="80" width="40" height="8" rx="3" fill="#0d7a74" />
-        <rect x="96" y="80" width="80" height="8" rx="3" fill="#0b1b33" />
-        <rect x="50" y="94" width="140" height="5" rx="2" fill="#cfd4dc" />
-        <g fill="#f59e0b">
-          <path d="M54 112l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" />
-          <path d="M72 112l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" />
-          <path d="M90 112l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" />
-          <path d="M108 112l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" />
-          <path d="M126 112l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" />
-        </g>
-        <rect x="50" y="146" width="120" height="5" rx="2" fill="#cfd4dc" />
-        <rect x="50" y="160" width="70" height="18" rx="9" fill="#0d7a74" />
-        <path d="M268 36c-16 0-28 12-28 27 0 20 28 47 28 47s28-27 28-47c0-15-12-27-28-27z" fill="#0d7a74" stroke="#5eead4" stroke-width="2" />
-        <circle cx="268" cy="63" r="10" fill="#ffffff" />
-        <g fill="#5eead4">
-          <rect x="250" y="168" width="18" height="22" rx="3" fill-opacity="0.45" />
-          <rect x="276" y="150" width="18" height="40" rx="3" fill-opacity="0.65" />
-          <rect x="302" y="128" width="18" height="62" rx="3" fill-opacity="0.85" />
-          <rect x="328" y="104" width="18" height="86" rx="3" />
-        </g>
-        <path d="M250 150 L284 132 L310 112 L350 84" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round" />
-        <path d="M342 82l9 1-3 9" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="12" y="194" width={Math.min(376, label.length * 8.4 + 22)} height="20" rx="10" fill="#ffffff" stroke="#cfd4dc" />
+        <text x="23" y="208" fill={accent} font-family="Inter Variable, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1">
+          {label.toUpperCase()}
+        </text>
       </g>
     )
   }
-
-  {label && (
-    <g>
-      <rect x="10" y="194" width={Math.min(380, label.length * 8.6 + 20)} height="22" rx="11" fill="#0b1b33" fill-opacity="0.85" />
-      <text x="20" y="209" fill="#5eead4" font-family="Inter Variable, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1">
-        {label.toUpperCase()}
-      </text>
-    </g>
-  )}
 </svg>

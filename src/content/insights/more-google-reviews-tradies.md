@@ -4,6 +4,7 @@ metaTitle: 'How Tradies Can Get More Google Reviews (Without Chasing)'
 description: 'A simple, policy-safe system for tradies to get more Google reviews: when to ask, how to ask by text, WhatsApp or email, what to avoid, and how to reply.'
 answer: 'Tradies get more Google reviews by asking every customer, straight after a completed job, with a short message containing a direct review link, sent automatically by text, WhatsApp or email, with one polite reminder. Ask everyone rather than only happy customers, never offer rewards for reviews, and reply to every review.'
 topic: Marketing
+cover: reviews
 published: 2026-11-27
 markets: [new-zealand]
 relatedServices:
