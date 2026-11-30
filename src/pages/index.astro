@@ -1,193 +1,229 @@
 ---
-import { getEntries, getCollection } from 'astro:content';
+import { getEntries } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ArticleCard from '../components/ArticleCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import SystemsDiagram from '../components/SystemsDiagram.astro';
 import CaseGrid from '../components/CaseGrid.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
-import Icon from '../components/Icon.astro';
+import FaqList from '../components/FaqList.astro';
 import LogoStrip from '../components/LogoStrip.astro';
-import { SITE, CTA } from '../data/site';
-import { PILLARS, REQUESTS } from '../data/pillars';
-import { projects, articles } from '../data/content';
+import { SITE, CTA, WHATSAPP } from '../data/site';
+import { PAINS } from '../data/pains';
+import { projects } from '../data/content';
 
-// Page story: what I do → proof → how I work → where → who → start a conversation.
+// Page story, from the visitor's side: what's hurting → why it matters → what you get → how →
+// who you are trusting → common worries → talk.
 
-const pillars = await Promise.all(
-  PILLARS.map(async (p) => ({
-    ...p,
-    links: (await getEntries(p.services.map((id) => ({ collection: 'services' as const, id })))).map((s) => ({
-      label: s.data.shortTitle,
-      href: `/services/${s.id}/`,
-    })),
-  })),
+const pains = await Promise.all(
+  PAINS.map(async (p) => {
+    const [service] = await getEntries([{ collection: 'services', id: p.service }]);
+    const [project] = p.project ? await getEntries([{ collection: 'projects', id: p.project }]) : [];
+    return {
+      ...p,
+      serviceHref: `/services/${p.service}/`,
+      serviceName: service?.data.shortTitle ?? '',
+      projectHref: project ? `/projects/${project.id}/` : '',
+      projectName: project?.data.title ?? '',
+      contactHref: `/contact/?need=${encodeURIComponent(p.pain)}`,
+      whatsappHref: `https://wa.me/${WHATSAPP.number}?text=${encodeURIComponent(`Hi Antony, ${p.pain.charAt(0).toLowerCase()}${p.pain.slice(1)}. Can you help?`)}`,
+    };
+  }),
 );
 
 const allProjects = await projects();
-// Six projects at equal weight, client work first and featured first within each group, so no single
-// project or product dominates the page. Never the whole catalogue.
 const isClient = (p: (typeof allProjects)[number]) => p.data.ownership !== 'own-product';
-const homeProjects = [...allProjects.filter(isClient), ...allProjects.filter((p) => !isClient(p))].slice(0, 6);
-const latest = (await articles()).slice(0, 3);
-const markets = (await getCollection('markets')).sort((a, b) => a.data.order - b.data.order);
-const shortCountry = (c: string) => (c === 'United Arab Emirates' ? 'UAE' : c);
+const proof = [...allProjects.filter(isClient), ...allProjects.filter((p) => !isClient(p))].slice(0, 3);
 
-const process = [
-  { title: 'Talk it through', text: 'A conversation about the problem, your systems and what a good result looks like.' },
-  { title: 'Agree the plan', text: 'Clear scope, approach, stages and risks, written down before work starts.' },
-  { title: 'Deliver in stages', text: 'Working results early, tested with realistic data and reviewed with you.' },
-  { title: 'Support and improve', text: 'Go-live, handover and ongoing improvement based on how it is used.' },
+const stakes = [
+  { title: 'Hours lost every week', text: 'Skilled people re-typing, checking and chasing instead of serving customers.' },
+  { title: 'Mistakes customers notice', text: 'Wrong stock, missed orders and invoices that do not match.' },
+  { title: 'Enquiries that slip away', text: 'Leads that never find you, or never get followed up.' },
+];
+
+const outcomes = [
+  { title: 'Information entered once', text: 'Your systems share it automatically.' },
+  { title: 'Less admin, fewer mistakes', text: 'Routine work runs by itself; people handle the exceptions.' },
+  { title: 'More enquiries you can trace', text: 'You know which channel brings in paying customers.' },
+  { title: 'Software that fits', text: 'Built around how your business works, not the other way round.' },
+];
+
+const steps = [
+  { title: 'Tell me the problem', text: 'In your own words. No technical knowledge needed.' },
+  { title: 'Get a clear plan', text: 'What to fix first, how, and what it involves, in writing.' },
+  { title: 'See it working', text: 'Delivered in stages, tested with your real data.' },
+];
+
+const worries = [
+  {
+    q: 'Is my business too small for this?',
+    a: 'No. Many of the biggest wins are in growing businesses where a few people carry a lot of manual work. The first conversation is about whether a fix is worth it for you.',
+  },
+  {
+    q: 'Do I need to be technical?',
+    a: 'No. Describe what is frustrating you. Turning that into the right technical solution is my job.',
+  },
+  {
+    q: 'You are in Bangalore. Can this work for us?',
+    a: 'Yes. Day-to-day work runs remotely, with calls in your business hours, and I visit on site when a project needs it.',
+  },
+  {
+    q: 'What does it cost?',
+    a: 'It depends on what needs fixing. After a first conversation you get a clear scope and price before any work starts.',
+  },
 ];
 ---
 
 <Base title={SITE.title} fullTitle description={SITE.description}>
-  <!-- 1. The promise -->
-  <section class="hero">
+  <!-- 1. Their problem -->
+  <section class="hero hero--pains">
     <div class="container">
-      <div class="hero__grid">
-        <div>
-          <span class="kicker">Technology partner for growing businesses</span>
-          <h1>I build, connect and automate <span>the software your business runs on.</span></h1>
-          <p class="lead">
-            Systems integration, workflow automation, AI and custom software for businesses in the UAE, New Zealand and
-            beyond. One accountable partner, from the first conversation to a working system.
-          </p>
-          <div class="actions">
-            <a class="button" href={CTA.href} data-cta="home-hero">{CTA.label}</a>
-            <a class="button button--outline-light" href="#work">See the work</a>
-          </div>
-        </div>
-        <SystemsDiagram />
-      </div>
-
-      <div class="requests">
-        <p>Businesses come to me to…</p>
-        <ul>{REQUESTS.map((r) => <li>{r}</li>)}</ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. What I do -->
-  <section class="section" id="what-i-do">
-    <div class="container">
-      <LogoStrip items={allProjects} />
-      <SectionHeader
-        center
-        eyebrow="What I do"
-        title="Five ways I help businesses run better and grow"
-        intro="Most projects combine more than one. Each starts from the business problem, not from a technology."
-      />
-      <div class="pillars">
-        {
-          pillars.map((p) => (
-            <article class="pillar">
-              <div class="pillar__icon">
-                <Icon name={p.icon} />
-              </div>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-              <ul>
-                {[...p.links, ...p.extra].map((l) => (
-                  <li>
-                    <a href={l.href}>{l.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))
-        }
-      </div>
-      <p class="also">
-        <strong>Also:</strong>{' '}
-        web and mobile apps, websites and online stores, dashboards and reporting, APIs, cloud hosting and DevOps, UX
-        design and more.{' '}
-        <a href="/services/#capabilities">Everything I do →</a>
+      <p class="hero__intro">
+        I fix the systems, admin and marketing problems that hold growing businesses back.
       </p>
-    </div>
-  </section>
+      <h1>What's slowing your business <span>down?</span></h1>
+      <p class="lead">Pick the one that sounds most like you.</p>
 
-  <!-- 3. Proof -->
-  <section class="section section--soft" id="work">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Proof of work"
-        title="Client projects and products"
-        intro="Real work, each labelled for who owns it and how far it has got."
-        action={{ href: '/projects/', label: `All ${allProjects.length} projects` }}
-      />
-      <CaseGrid items={homeProjects} />
-    </div>
-  </section>
-
-  <!-- 4. How I work -->
-  <section class="section">
-    <div class="container">
-      <SectionHeader
-        eyebrow="How I work"
-        title="From first conversation to working system"
-        intro="You do not need a technical specification to start. Describing the problem is enough. You deal with one person who understands the business requirement and the technical work, with developers and specialists brought in as the work requires."
-      />
-      <ProcessSteps steps={process} />
-    </div>
-  </section>
-
-  <!-- 5. Where -->
-  <section class="section section--soft">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Where I work"
-        title="Based in Bangalore. Working hybrid, across borders."
-        intro="I am based in Bangalore, India, and work hybrid: day-to-day delivery happens remotely, with site visits when a project needs them. I work with businesses in India, the UAE, New Zealand and beyond."
-      />
-      <div class="grid grid--3">
+      <div class="pains" role="list">
         {
-          markets.map((m) => (
-            <a class="card card--link market-card" href={`/${m.id}/`}>
-              <span class="kicker">{m.data.country}</span>
-              <h3>{m.data.title}</h3>
-              <p>{m.data.summary}</p>
-              <span class="card__foot">How I work with {shortCountry(m.data.country)} businesses →</span>
+          pains.map((p) => (
+            <a class="pain" role="listitem" href={p.serviceHref} data-pain={p.id} data-cta={`pain-${p.id}`} aria-controls={`answer-${p.id}`}>
+              <span class="pain__quote">“{p.pain}”</span>
+              <span class="pain__go" aria-hidden="true">→</span>
             </a>
           ))
         }
       </div>
+
+      {
+        pains.map((p) => (
+          <div class="pain-answer" id={`answer-${p.id}`} data-answer={p.id} hidden>
+            <div>
+              <p class="pain-answer__lead">{p.answer}</p>
+              <p>{p.detail}</p>
+              <p class="pain-answer__links">
+                <a href={p.serviceHref}>How it gets fixed: {p.serviceName} →</a>
+                {p.projectHref && <a href={p.projectHref}>Related project: {p.projectName} →</a>}
+              </p>
+            </div>
+            <div class="pain-answer__actions">
+              <a class="button" href={p.contactHref} data-cta={`pain-${p.id}-contact`}>Talk about this</a>
+              <a class="button button--whatsapp" href={p.whatsappHref} target="_blank" rel="noopener" data-cta={`pain-${p.id}-whatsapp`}>
+                WhatsApp me
+              </a>
+            </div>
+          </div>
+        ))
+      }
+
+      <p class="hero__trust">
+        <span>Based in Bangalore</span>
+        <span>Working with businesses in India, the UAE and New Zealand</span>
+        <span>Remote delivery, site visits when needed</span>
+      </p>
     </div>
   </section>
 
-  <!-- 6. Who -->
+  <!-- 2. Why it matters -->
   <section class="section">
-    <div class="container person">
-      <div class="person__photo" aria-hidden="true">AP</div>
-      <div>
-        <span class="kicker">Who you will work with</span>
-        <h2>Antony Pratap</h2>
-        <p class="lead">
-          Technology entrepreneur and implementation partner. I work directly with owners, founders and operations and
-          finance leaders to understand the problem, choose the right approach and get it implemented. I also build
-          software products of my own, so I face the same decisions my clients do.
-        </p>
-        <p><a href="/about/">More about me and how I work →</a></p>
+    <div class="container">
+      <LogoStrip items={allProjects} />
+      <SectionHeader eyebrow="Why it matters" title="Left alone, these problems cost more every month" />
+      <div class="stakes">
+        {
+          stakes.map((s) => (
+            <div class="stake">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  {
-    latest.length > 0 && (
-      <section class="section section--soft">
-        <div class="container">
-          <SectionHeader eyebrow="Insights" title="Practical guidance" action={{ href: '/insights/', label: 'All articles' }} />
-          <div class="grid grid--3">
-            {latest.map((a) => (
-              <ArticleCard article={a} />
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
+  <!-- 3. What you get -->
+  <section class="section section--soft">
+    <div class="container outcomes-split">
+      <div>
+        <SectionHeader eyebrow="What you get" title="A business that runs smoother and grows easier" />
+        <ul class="outcomes">
+          {
+            outcomes.map((o) => (
+              <li>
+                <strong>{o.title}</strong>
+                <span>{o.text}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p><a href="/services/">See all services →</a></p>
+      </div>
+      <SystemsDiagram />
+    </div>
+  </section>
 
-  <!-- 7. Start a conversation -->
-  <CtaBand location="home-band" />
+  <!-- 4. How -->
+  <section class="section">
+    <div class="container">
+      <SectionHeader eyebrow="How it works" title="Three simple steps" />
+      <ProcessSteps steps={steps} />
+      <div class="actions">
+        <a class="button" href={CTA.href} data-cta="home-how">Tell me what's slowing you down</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Who you are trusting -->
+  <section class="section section--soft" id="work">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Proof"
+        title="Work for real businesses"
+        action={{ href: '/projects/', label: `All ${allProjects.length} projects` }}
+      />
+      <CaseGrid items={proof} />
+      <div class="person" style="margin-top:3.5rem">
+        <div class="person__photo" aria-hidden="true">AP</div>
+        <div>
+          <h2>Antony Pratap</h2>
+          <p class="lead">
+            You deal with me from the first conversation to the finished result. I understand the business side and the
+            technical side, and I bring in developers and specialists when a project needs them.
+          </p>
+          <p><a href="/about/">More about me →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Common worries -->
+  <section class="section">
+    <div class="container">
+      <SectionHeader eyebrow="Before you get in touch" title="Questions people usually ask" />
+      <FaqList faqs={worries} />
+    </div>
+  </section>
+
+  <CtaBand
+    location="home-band"
+    heading="Tell me what's slowing you down"
+    text="A short message is enough. You will get a personal reply with a clear next step."
+  />
 </Base>
+
+<script>
+  // Choosing a problem opens its answer right below the choices. Without JavaScript, each choice is a
+  // link to the matching service page.
+  const choices = document.querySelectorAll<HTMLAnchorElement>('[data-pain]');
+  const answers = document.querySelectorAll<HTMLElement>('[data-answer]');
+  choices.forEach((choice) => {
+    choice.addEventListener('click', (event) => {
+      event.preventDefault();
+      const id = choice.dataset.pain;
+      choices.forEach((c) => c.setAttribute('aria-expanded', String(c === choice)));
+      answers.forEach((a) => (a.hidden = a.dataset.answer !== id));
+      document.getElementById(`answer-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+</script>

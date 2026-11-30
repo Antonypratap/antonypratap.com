@@ -2104,3 +2104,212 @@ a:hover {
   align-items: center;
   gap: 0.45rem;
 }
+
+/* Home: "What's slowing your business down?" */
+
+.hero--pains h1 {
+  max-width: 48rem;
+  font-size: clamp(2.3rem, 5.4vw, 3.8rem);
+}
+
+.hero__intro {
+  color: var(--accent-bright);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  max-width: 44rem;
+}
+
+.pains {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 720px) {
+  .pains {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .pains {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pain {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.05);
+  color: #fff !important;
+  text-decoration: none !important;
+  font-size: 1.05rem;
+  font-weight: 550;
+  line-height: 1.35;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.pain:hover,
+.pain[aria-expanded='true'] {
+  background: rgb(94 234 212 / 0.12);
+  border-color: var(--accent-bright);
+}
+
+.pain__go {
+  color: var(--accent-bright);
+  font-size: 1.2rem;
+  flex: none;
+}
+
+.pain[aria-expanded='true'] .pain__go {
+  transform: rotate(90deg);
+}
+
+.pain-answer {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  padding: 1.5rem 1.6rem;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--text);
+}
+
+@media (min-width: 900px) {
+  .pain-answer {
+    grid-template-columns: minmax(0, 1.6fr) auto;
+    align-items: center;
+  }
+}
+
+.pain-answer p {
+  margin: 0 0 0.6rem;
+}
+
+.pain-answer__lead {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pain-answer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.pain-answer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.button--whatsapp {
+  background: #1f8f4e;
+  border-color: #1f8f4e;
+}
+
+.button--whatsapp:hover {
+  background: #187a42;
+  border-color: #187a42;
+}
+
+.hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 2.25rem 0 0;
+  font-size: 0.92rem;
+  color: #9fb0c6;
+}
+
+.hero__trust span::before {
+  content: '✓';
+  color: var(--accent-bright);
+  margin-right: 0.45rem;
+  font-weight: 700;
+}
+
+.stakes {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 760px) {
+  .stakes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.stake {
+  padding: 1.4rem 1.5rem;
+  border-left: 3px solid #f59e0b;
+  background: #fffaf2;
+  border-radius: 0 12px 12px 0;
+}
+
+.stake h3 {
+  margin-bottom: 0.35rem;
+}
+
+.stake p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.outcomes-split {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1000px) {
+  .outcomes-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.outcomes {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.outcomes li {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.outcomes li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--accent-soft)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230d7a74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 0.9rem no-repeat;
+}
+
+.outcomes strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+
+.outcomes span {
+  color: var(--muted);
+}

@@ -139,6 +139,11 @@ const countries = ['United Arab Emirates', 'New Zealand', 'Australia', 'Saudi Ar
   import { track } from '../../scripts/track';
 
   const form = document.querySelector<HTMLFormElement>('#enquiry');
+
+  // Carry over the problem a visitor picked on the home page (/contact/?need=...).
+  const picked = new URLSearchParams(location.search).get('need');
+  const needField = document.querySelector<HTMLTextAreaElement>('#need');
+  if (picked && needField && !needField.value) needField.value = `${picked.slice(0, 200)}. `;
   const status = document.querySelector<HTMLElement>('#form-status');
 
   function show(message: string, kind: 'info' | 'error') {
