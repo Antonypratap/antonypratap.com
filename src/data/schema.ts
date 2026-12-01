@@ -10,6 +10,7 @@ export function personSchema() {
     name: SITE.name,
     url: `${SITE.url}/`,
     jobTitle: SITE.jobTitle,
+    image: `${SITE.url}/antony-pratap.jpg`,
     telephone: WHATSAPP.display,
     homeLocation: {
       '@type': 'Place',

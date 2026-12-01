@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/antony-pratap.jpg';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -21,13 +23,16 @@ const crumbs = [
   jsonLd={[breadcrumbSchema(crumbs), { '@type': 'AboutPage', url: 'https://antonypratap.com/about/', about: { '@id': 'https://antonypratap.com/#person' } }]}
 >
   <section class="page-head">
-    <div class="container">
-      <Breadcrumbs items={crumbs} />
-      <h1>About Antony Pratap</h1>
-      <p class="lead">
-        I am a technology entrepreneur and implementation partner. I work where business operations, software
-        development, systems integration, automation and AI meet.
-      </p>
+    <div class="container page-head__grid about-head">
+      <div>
+        <Breadcrumbs items={crumbs} />
+        <h1>About Antony Pratap</h1>
+        <p class="lead">
+          I am a technology entrepreneur and implementation partner. I work where business operations, software
+          development, systems integration, automation and AI meet.
+        </p>
+      </div>
+      <Image class="about-portrait" src={portrait} alt="Antony Pratap" widths={[400, 640, 900]} sizes="(min-width: 1000px) 26rem, 80vw" loading="eager" />
     </div>
   </section>
 

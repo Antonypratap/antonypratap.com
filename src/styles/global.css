@@ -2329,3 +2329,65 @@ a:hover {
   justify-content: center;
   gap: 0.75rem;
 }
+
+/* Portrait */
+
+.person__photo--img {
+  width: 14rem;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 760px) {
+  .person {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.about-portrait {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 16px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+  justify-self: end;
+}
+
+@media (max-width: 999px) {
+  .about-portrait {
+    max-width: 18rem;
+    justify-self: start;
+  }
+}
+
+.reply-from {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.reply-from img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+
+.reply-from h2 {
+  margin-bottom: 0.15rem;
+}
+
+.reply-from p {
+  margin: 0;
+}

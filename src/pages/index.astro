@@ -1,5 +1,7 @@
 ---
 import { getEntries } from 'astro:content';
+import { Image } from 'astro:assets';
+import portrait from '../assets/antony-pratap.jpg';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import SystemsDiagram from '../components/SystemsDiagram.astro';
@@ -205,7 +207,7 @@ const worries = [
       />
       <CaseGrid items={proof} />
       <div class="person" style="margin-top:3.5rem">
-        <div class="person__photo" aria-hidden="true">AP</div>
+        <Image class="person__photo person__photo--img" src={portrait} alt="Antony Pratap" widths={[320, 480, 640]} sizes="(min-width: 760px) 14rem, 70vw" />
         <div>
           <h2>Antony Pratap</h2>
           <p class="lead">
