@@ -82,7 +82,7 @@ const worries = [
         I fix the systems, admin and marketing problems that hold growing businesses back.
       </p>
       <h1>What's slowing your business <span>down?</span></h1>
-      <p class="lead">Pick the one that sounds most like you.</p>
+      <p class="lead">Here are the most common. If yours isn't here, tell me anyway.</p>
 
       <div class="pains" role="list">
         {
@@ -93,6 +93,10 @@ const worries = [
             </a>
           ))
         }
+        <a class="pain pain--other" role="listitem" href="/contact/" data-pain="other" data-cta="pain-other" aria-controls="answer-other">
+          <span class="pain__quote">My challenge is something else</span>
+          <span class="pain__go" aria-hidden="true">→</span>
+        </a>
       </div>
 
       {
@@ -115,6 +119,22 @@ const worries = [
           </div>
         ))
       }
+
+      <div class="pain-answer" id="answer-other" data-answer="other" hidden>
+        <div>
+          <p class="pain-answer__lead">Let's start with your challenge.</p>
+          <p>
+            Every business is different. Tell me what's getting in your way, whatever it is, and we'll start from there
+            and work out the right fix together. If it isn't something I can solve, I'll tell you honestly.
+          </p>
+        </div>
+        <div class="pain-answer__actions">
+          <a class="button" href="/contact/" data-cta="pain-other-contact">Describe your challenge</a>
+          <a class="button button--whatsapp" href={WHATSAPP.link} target="_blank" rel="noopener" data-cta="pain-other-whatsapp">
+            WhatsApp me
+          </a>
+        </div>
+      </div>
 
       <p class="hero__trust">
         <span>Based in Bangalore</span>
@@ -180,6 +200,7 @@ const worries = [
       <SectionHeader
         eyebrow="Proof"
         title="Work for real businesses"
+        intro="Every project started with a different problem. Yours doesn't have to look like any of these."
         action={{ href: '/projects/', label: `All ${allProjects.length} projects` }}
       />
       <CaseGrid items={proof} />
@@ -207,8 +228,8 @@ const worries = [
 
   <CtaBand
     location="home-band"
-    heading="Tell me what's slowing you down"
-    text="A short message is enough. You will get a personal reply with a clear next step."
+    heading="Not sure if I can help?"
+    text="Tell me what you're dealing with. If I can solve it, you'll get a clear next step. If I can't, I'll tell you honestly."
   />
 </Base>
 
