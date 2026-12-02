@@ -21,6 +21,11 @@ relatedServices:
 # Other services: business-process-automation, ai-automation, custom-software-development,
 # ecommerce-integration, technology-consulting, website-migration-recovery
 relatedProjects: []
+# Optional closing box with your photo, "Talk to Antony" and WhatsApp buttons. Leave out for the general one.
+# cta:
+#   heading: 'A question your reader is asking themselves'
+#   text: 'What they get if they contact you, in one or two sentences.'
+#   need: 'Text pre-filled in the enquiry form and WhatsApp message'
 # Projects: veyrafy, opsdone, opsfirst, snacktroops, freshroute-produce, harbourlink-logistics,
 # script-capital, halcyon-website-recovery
 ---

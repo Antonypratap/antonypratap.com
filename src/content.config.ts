@@ -91,6 +91,17 @@ const insights = defineCollection({
      * Search engines and AI assistants quote passages like this, so make it complete on its own.
      */
     answer: z.string().min(150).max(520).optional(),
+    /**
+     * Optional closing call to action, shown as a card with photo, "Talk to me" and WhatsApp buttons.
+     * Leave out to use a general one. need = the text pre-filled in the enquiry form and WhatsApp message.
+     */
+    cta: z
+      .object({
+        heading: z.string().max(80),
+        text: z.string().max(260),
+        need: z.string().max(120),
+      })
+      .optional(),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     /** Cover illustration; defaults to the topic's. One of: integration, automation, ai, software,

@@ -1,0 +1,38 @@
+---
+// End-of-article call to action: a real person, a clear next step, two ways to take it.
+import { Image } from 'astro:assets';
+import portrait from '../assets/antony-pratap.jpg';
+import { WHATSAPP } from '../data/site';
+
+interface Props {
+  heading?: string;
+  text?: string;
+  /** Pre-fills the enquiry form and the WhatsApp message. */
+  need?: string;
+  location: string;
+}
+const {
+  heading = 'Want to talk this through for your business?',
+  text = 'Tell me what you are dealing with. I will reply personally with a clear view of what to do first, and say so honestly if you do not need a project.',
+  need = 'I read your article and would like to discuss my situation',
+  location,
+} = Astro.props;
+
+const contactHref = `/contact/?need=${encodeURIComponent(need)}`;
+const whatsappHref = `https://wa.me/${WHATSAPP.number}?text=${encodeURIComponent(`Hi Antony, ${need.charAt(0).toLowerCase()}${need.slice(1)}.`)}`;
+---
+
+<aside class="article-cta" aria-label="Talk to Antony">
+  <Image class="article-cta__photo" src={portrait} alt="Antony Pratap" widths={[120, 240]} sizes="6rem" />
+  <div class="article-cta__body">
+    <h2>{heading}</h2>
+    <p>{text}</p>
+    <div class="article-cta__actions">
+      <a class="button" href={contactHref} data-cta={`${location}-contact`}>Talk to Antony</a>
+      <a class="button button--whatsapp" href={whatsappHref} target="_blank" rel="noopener" data-cta={`${location}-whatsapp`}>
+        WhatsApp {WHATSAPP.display}
+      </a>
+    </div>
+    <p class="article-cta__note">Antony Pratap · Bangalore · I reply to every message personally</p>
+  </div>
+</aside>

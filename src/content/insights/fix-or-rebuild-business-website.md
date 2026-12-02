@@ -10,6 +10,10 @@ relatedServices:
   - technology-consulting
   - website-migration-recovery
   - digital-marketing-lead-generation
+cta:
+  heading: 'Not sure whether to fix or rebuild your website?'
+  text: 'Send me your website address. I will review it and tell you plainly what to fix first, what to leave alone, and whether a rebuild is worth the money.'
+  need: 'I would like a second opinion on whether to fix or rebuild my website'
 relatedProjects:
   - script-capital
   - halcyon-website-recovery
@@ -95,6 +99,4 @@ For many service businesses the choice comes down to a simple builder or WordPre
 
 Either way, judge the result by enquiries, not by how the site looks.
 
-## Need a second opinion?
-
-If you're unsure whether your website needs fixing or rebuilding, I can review it and give you a plain recommendation: what to fix first, what to leave alone, and whether a rebuild is worth it. See [technology consulting](/services/technology-consulting/), [website migration and recovery](/services/website-migration-recovery/), or [describe your situation](/contact/).
+Unsure which applies to you? See [technology consulting](/services/technology-consulting/) and [website migration and recovery](/services/website-migration-recovery/) for how I help, or ask me directly below.
